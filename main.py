@@ -32,9 +32,16 @@ def main():
     line = grievance(PACKING, WEARING)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "wb") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "wb") as f:
         f.write(line.encode("utf-8"))
+    # Read it back: what counts is the file. Equal rates go to the fewer bytes, so say how many.
+    with open(path, "rb") as f:
+        data = f.read()
+    if data.decode("utf-8") != line:
+        sys.exit("the file does not hold the line")
     print(line)
+    print(f"{len(line)} characters, {len(data)} bytes")
 
 
 if __name__ == "__main__":
